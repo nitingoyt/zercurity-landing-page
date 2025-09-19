@@ -222,6 +222,10 @@
       cursor: pointer;
       background-image: linear-gradient(to bottom, #002987, #006dd5);
 
+      &:hover {
+        background-image: linear-gradient(to top, #002987, #006dd5);
+      }
+
       @include bp.mobile {
         padding: 12px 24px;
         font-size: 13px;

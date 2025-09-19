@@ -113,9 +113,17 @@
         border: 1px solid #ffffff;
         background-color: transparent;
 
+        &:hover {
+           background: rgba(255, 255, 255, 0.25); 
+        }
+
         &:nth-child(1) {
           background-image: linear-gradient(to bottom, #ff5d00, #ff9400);
           border: none;
+
+          &:hover {
+            background-image: linear-gradient(to top, #ff5d00, #ff9400);
+          }
         }
 
         @include bp.mobile {

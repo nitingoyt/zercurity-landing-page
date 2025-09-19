@@ -367,9 +367,15 @@ p {
   border: 1px solid #ffffff;
   background-color: transparent;
 }
+.hero__content--btn--wrapper:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
 .hero__content--btn--wrapper:nth-child(1) {
   background-image: linear-gradient(to bottom, #ff5d00, #ff9400);
   border: none;
+}
+.hero__content--btn--wrapper:nth-child(1):hover {
+  background-image: linear-gradient(to top, #ff5d00, #ff9400);
 }
 @media (max-width: 767px) {
   .hero__content--btn--wrapper {
@@ -1086,6 +1092,9 @@ p {
   color: white;
   cursor: pointer;
   background-image: linear-gradient(to bottom, #002987, #006dd5);
+}
+.faq__bottom--btn:hover {
+  background-image: linear-gradient(to top, #002987, #006dd5);
 }
 @media (max-width: 767px) {
   .faq__bottom--btn {
