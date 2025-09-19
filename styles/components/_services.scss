@@ -21,6 +21,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
+    
 
     @include bp.tablet {
       grid-template-columns: 1fr 1fr;
@@ -164,6 +165,7 @@
         margin-bottom: 20px;
       }
     }
+    
 
     &-desc {
       max-width: 249px;

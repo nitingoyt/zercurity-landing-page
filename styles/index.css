@@ -428,8 +428,7 @@ p {
 }
 @media (max-width: 767px) {
   .hero__bg--top {
-    -o-object-fit: cover;
-       object-fit: cover;
+    height: 40vh;
   }
 }
 .hero__bg--bottom {
@@ -445,8 +444,7 @@ p {
 }
 @media (max-width: 767px) {
   .hero__bg--bottom {
-    -o-object-fit: cover;
-       object-fit: cover;
+    height: 50vh;
   }
 }
 
@@ -1146,7 +1144,7 @@ p {
 }
 @media (max-width: 767px) {
   .tech__leftSection {
-    max-width: 300px;
+    max-width: 280px;
   }
 }
 .tech__outer {
@@ -1466,6 +1464,11 @@ p {
 }
 .footer__inputwrapper input::placeholder {
   color: #464646;
+}
+@media (max-width: 767px) {
+  .footer__inputwrapper input {
+    transform: translateX(30%);
+  }
 }
 .footer__btn {
   margin-top: 35px;

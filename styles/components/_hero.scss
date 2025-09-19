@@ -136,7 +136,7 @@
     display: flex;
     justify-content: flex-end;
 
-    @include bp.tablet {
+     @include bp.tablet {
       justify-content: center;
       margin-top: auto; // add vertical spacing under text
     }
@@ -145,19 +145,20 @@
       margin-top: auto;
     }
 
+
     &--image {
       object-fit: contain;
       width: 100%;
       max-width: 627px;
 
-      @include bp.tablet {
+       @include bp.tablet {
         max-width: 550px;
-        margin: 0 auto;
+        margin: 0 auto;   
       }
 
       @include bp.mobile {
         max-width: 500px;
-        margin: 0 auto;
+        margin: 0 auto;   
       }
     }
   }
@@ -177,8 +178,9 @@
       width: 100%;
       height: auto;
 
+
       @include bp.mobile {
-        object-fit: cover;
+        height: 40vh;
       }
     }
 
@@ -193,8 +195,8 @@
       height: auto;
 
       @include bp.mobile {
-        object-fit: cover;
-      }
+      height: 50vh;
+    }
     }
   }
 }
