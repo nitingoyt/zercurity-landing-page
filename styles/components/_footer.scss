@@ -8,9 +8,17 @@
   width: 100%;
   color: #ffffff;
   margin-top: 100px;
-  // background: linear-gradient(180deg, #000f6a 0%, #0056ba 100%);
+
+  @include bp.tablet {
+    margin-top: 70px;
+  }
+  @include bp.mobile {
+    margin-top: 50px;
+  }
+
   padding-bottom: 3rem;
   z-index: 5;
+  overflow: hidden;
 
   &__container {
     @extend .container;
@@ -52,6 +60,11 @@
       letter-spacing: 0%;
       margin: 0;
       margin-top: 35px;
+
+      @include bp.mobile {
+        font-size: 22px;
+        line-height: 30px;
+      }
     }
   }
 
@@ -66,10 +79,19 @@
     height: 45px;
     justify-content: center;
     align-items: center;
-    //   padding: 13px 20px 13px 40px;
+    // padding: 13px 20px 13px 40px;
+
+    @include bp.tablet {
+      width: 100%;
+    }
+
+    @include bp.mobile {
+      width: 100%;
+    }
 
     &--icon {
-      // left: 0px;
+      position: absolute;
+      left: 0;
       margin-left: 15px;
       color: #ddd8d7;
       width: 24px;
@@ -86,6 +108,7 @@
       font-weight: globals.$fw-regular;
       font-size: 16px;
       line-height: 20px;
+      transform: translateX(40%);
 
       &::placeholder {
         color: #464646;
@@ -107,10 +130,24 @@
     text-transform: uppercase;
     font-weight: globals.$fw-regular;
     cursor: pointer;
-    transition: background-color 1s ease;
+    transition: transform 0.3s ease;
 
     &:hover {
-      background: #00b9e4;
+      background: linear-gradient(135deg, #0092bb 0%, #00f3ff 100%);
+    }
+
+    @include bp.tablet {
+      max-width: 180px;
+      padding: 15px 40px;
+      font-size: 13px;
+    }
+
+    @include bp.mobile {
+      width: 100%;
+      max-width: none;
+      padding: 14px 0;
+      font-size: 16px; // slightly larger for mobile
+      text-align: center;
     }
   }
 
@@ -122,6 +159,17 @@
     align-items: center;
     width: 100%;
     z-index: 5;
+
+    @include bp.tablet {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    @include bp.mobile {
+      gap: 15px;
+      margin-top: 50px;
+    }
   }
 
   &__socials {
@@ -142,8 +190,14 @@
   }
 
   &__copyright {
-    font-size: 14px;
-    opacity: 0.8;
+    font-weight: globals.$fw-regular;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: 0%;
+
+    @include bp.mobile {
+      font-size: 12px;
+    }
   }
 
   &__contactEmail {
@@ -154,6 +208,10 @@
     color: #99c8ff;
     opacity: 0.8;
 
+    @include bp.mobile {
+      font-size: 13px;
+    }
+
     &:hover {
       text-decoration: underline;
     }
@@ -163,5 +221,14 @@
     position: absolute;
     bottom: 0;
     z-index: 0;
+
+    @include bp.tablet {
+      height: 55vh;
+    }
+
+    @include bp.mobile {
+      height: 55vh;
+      // max-width: 700px;
+    }
   }
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import React from "react";
+import Aos from "aos";
 
 const ComplianceSection = ({
   icon,
@@ -14,7 +15,12 @@ const ComplianceSection = ({
   return (
     <section className="compliance">
       <div className="compliance__container">
-        <div className="compliance__content">
+        <div
+          className="compliance__content"
+          // data-aos="fade-right"
+          // data-aos-offset="300"
+          // data-aos-easing="ease-in-sine"
+        >
           {/* Top Icon */}
           {icon && (
             <div className="compliance__content--icon">
@@ -65,7 +71,12 @@ const ComplianceSection = ({
         </div>
 
         {/* Right Banner */}
-        <div className="compliance__banner">
+        <div
+          className="compliance__banner"
+          // data-aos="fade-left"
+          // data-aos-offset="300"
+          // data-aos-easing="ease-in-sine"
+        >
           {banner && (
             <Image
               src={banner}

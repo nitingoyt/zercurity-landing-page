@@ -13,6 +13,7 @@ const Sponsers = ({ sponsers }) => {
           gradient={true}
           gradientColor={"rgba(245, 245, 245, 1), rgba(248, 251, 253, 0)"}
           gradientWidth={200}
+
         >
           <div className="sponsers__inner">
             {sponsers.map((icon, idx) => (

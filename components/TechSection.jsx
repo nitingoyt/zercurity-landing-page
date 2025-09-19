@@ -6,7 +6,12 @@ const TechSection = ({ icon, title, stats }) => {
     <section className="tech">
       <div className="tech__container">
         {/* Left Section */}
-        <div className="tech__leftSection">
+        <div
+          className="tech__leftSection"
+          // data-aos="fade-right"
+          // data-aos-offset="300"
+          // data-aos-easing="ease-in-sine"
+        >
           <div className="tech__outer">
             <div className="tech__content">
               <Image
@@ -20,7 +25,12 @@ const TechSection = ({ icon, title, stats }) => {
         </div>
 
         {/* Stats Section */}
-        <div className="tech__stats">
+        <div
+          className="tech__stats"
+          // data-aos="fade-left"
+          // data-aos-offset="300"
+          // data-aos-easing="ease-in-sine"
+        >
           {stats?.map((stat, idx) => (
             <div key={idx} className="tech__stats--container">
               <h2 className="tech__stats--value">{stat?.value}</h2>
