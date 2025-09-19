@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const Navbar = ({ logo, navLinks, authLinks }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="header">
@@ -23,7 +25,12 @@ const Navbar = ({ logo, navLinks, authLinks }) => {
           <ul className="header__menu">
             {navLinks.map((item, idx) => (
               <li key={idx} className="header__menu-list">
-                <Link href={item.href} className="header__menu-link">
+                <Link
+                  href={item.href}
+                  className={`header__menu-link ${
+                    pathname === item.href ? "active" : ""
+                  }`}
+                >
                   {item.label}
                 </Link>
               </li>
@@ -31,7 +38,7 @@ const Navbar = ({ logo, navLinks, authLinks }) => {
           </ul>
         </nav>
 
-        {/* Auth Buttons (desktop) */}
+        {/* Auth Buttons */}
         <div className="header__auth">
           {authLinks.map((btn, idx) => (
             <button key={idx} className="header__auth--btn">
@@ -40,7 +47,7 @@ const Navbar = ({ logo, navLinks, authLinks }) => {
           ))}
         </div>
 
-        {/* Burger Icon (mobile) */}
+        {/* Burger Icon */}
         <button
           className="header__burger"
           onClick={() => setMenuOpen(true)}
@@ -50,7 +57,7 @@ const Navbar = ({ logo, navLinks, authLinks }) => {
         </button>
       </div>
 
-      {/* Mobile Overlay Menu */}
+      {/* Mobile Overlay */}
       <div className={`header__overlay ${menuOpen ? "active" : ""}`}>
         <button
           className="header__close"
@@ -63,7 +70,13 @@ const Navbar = ({ logo, navLinks, authLinks }) => {
         <ul className="header__menu">
           {navLinks.map((item, idx) => (
             <li key={idx} className="header__menu-list">
-              <Link href={item.href} onClick={() => setMenuOpen(false)}>
+              <Link
+                href={item.href}
+                className={`header__menu-link ${
+                  pathname === item.href ? "active" : ""
+                }`}
+                onClick={() => setMenuOpen(false)}
+              >
                 {item.label}
               </Link>
             </li>

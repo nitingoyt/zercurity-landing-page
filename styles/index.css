@@ -143,17 +143,20 @@ p {
   flex-direction: row;
   gap: 30px;
 }
-.header__menu-list {
+.header__menu-link {
   padding: 0.2rem 0.5rem;
   font-size: 13px;
-  line-height: 23px;
   font-weight: 700;
   text-transform: uppercase;
   color: #ffffff;
-}
-.header__menu-list:hover {
-  background-color: #004ca0;
   border-radius: 5px;
+  transition: background-color 0.2s ease;
+}
+.header__menu-link:hover, .header__menu-link.active {
+  background-color: #004ca0;
+}
+.header__menu-list {
+  font-size: 13px;
 }
 .header__auth {
   display: flex;

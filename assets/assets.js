@@ -39,7 +39,7 @@ export const assets = {
   navbarData: {
     // logo: "/logo.svg",
     navLinks: [
-      { label: "ABOUT", href: "/about" },
+      { label: "Home", href: "/" },
       { label: "OSQUERY", href: "/osquery" },
       { label: "DOCS", href: "/docs" },
     ],
