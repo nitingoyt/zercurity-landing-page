@@ -1,0 +1,114 @@
+@use "../globals/boilerplate";
+@use "../utils/breakpoints" as bp;
+@use "../globals" as globals;
+
+.hero {
+  @extend .container-fluid;
+  // background-color: globals.$primary;
+  position: relative;
+  inset: 0;
+  padding-top: 5rem;
+  color: #ffffff;
+  align-items: center;
+
+  &__container {
+    @extend .container;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    padding-top: 70px;
+    gap: 29px;
+    z-index: 5;
+
+    @include bp.tablet {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  &__content {
+    max-width: 345px;
+    z-index: 5;
+
+    @include bp.tablet {
+      justify-content: center;
+      align-items: center;
+
+    }
+
+    &--title {
+      font-size: 36px;
+      font-weight: globals.$fw-bold;
+      line-height: 46px;
+      letter-spacing: 0%;
+      margin-bottom: 50px;
+    }
+
+    &--description {
+      font-weight: globals.$fw-regular;
+      font-size: 18px;
+      line-height: 30px;
+      letter-spacing: 0%;
+      margin-bottom: 50px;
+    }
+
+    &--btn {
+      display: flex;
+      justify-content: space-around;
+      gap: 19px;
+      font-family: var(--font-urbanist);
+
+      &--wrapper {
+        &:nth-child(1) {
+          background-image: linear-gradient(to bottom, #ff5d00, #ff9400);
+          border: none;
+        }
+
+        max-width: 165px;
+        padding: 14px 34px;
+        font-weight: globals.$fw-bold;
+        background-color: transparent;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0%;
+        border: 1px solid #ffffff;
+
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+      }
+    }
+  }
+
+  &__rightsection {
+    position: relative;
+    z-index: 5;
+
+    &--image {
+      object-fit: contain;
+      z-index: 5;
+    }
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    &--top {
+      position: relative;
+      inset: 0;
+      top: 0;
+      z-index: -1;
+      object-fit: cover;
+    }
+
+    &--bottom {
+      position: relative;
+      bottom: 0;
+      right: 0;
+      transform: translateY(-0.5%);
+      object-fit: cover;
+      z-index: -1;
+    }
+  }
+}

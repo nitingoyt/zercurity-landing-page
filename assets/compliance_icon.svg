@@ -1,0 +1,13 @@
+<svg width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="30.9727" cy="31" rx="30.9735" ry="31" fill="url(#paint0_linear_5_64)"/>
+<rect x="20.9812" y="18" width="9.99146" height="7" fill="white"/>
+<rect x="20.9812" y="28" width="9.99146" height="17" fill="white"/>
+<rect x="33.9701" y="38" width="9.99146" height="7" fill="white"/>
+<rect x="33.9701" y="17" width="9.99146" height="17" fill="white"/>
+<defs>
+<linearGradient id="paint0_linear_5_64" x1="30.9727" y1="0" x2="30.9727" y2="62" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00BBE4"/>
+<stop offset="1" stop-color="#00DBEC"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,85 @@
+"use client";
+import Link from "next/link";
+import React, { useState } from "react";
+import { Menu, X } from "lucide-react";
+
+const Navbar = ({ logo, navLinks, authLinks }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="header">
+      <div className="header__container">
+        {/* Logo */}
+        <div className="header__logo">
+          {logo ? (
+            <img src={logo} alt="Logo" className="header__logo-img" />
+          ) : (
+            <p className="header__logo-text">Zercurity</p>
+          )}
+        </div>
+
+        {/* Nav Links (desktop) */}
+        <nav className="header__nav">
+          <ul className="header__menu">
+            {navLinks.map((item, idx) => (
+              <li key={idx} className="header__menu-list">
+                <Link href={item.href} className="header__menu-link">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Auth Buttons (desktop) */}
+        <div className="header__auth">
+          {authLinks.map((btn, idx) => (
+            <button key={idx} className="header__auth--btn">
+              {btn.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Burger Icon (mobile) */}
+        <button
+          className="header__burger"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open menu"
+        >
+          <Menu size={28} color="white" />
+        </button>
+      </div>
+
+      {/* Mobile Overlay Menu */}
+      <div className={`header__overlay ${menuOpen ? "active" : ""}`}>
+        <button
+          className="header__close"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Close menu"
+        >
+          <X size={32} color="white" />
+        </button>
+
+        <ul className="header__menu">
+          {navLinks.map((item, idx) => (
+            <li key={idx} className="header__menu-list">
+              <Link href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="header__auth">
+          {authLinks.map((btn, idx) => (
+            <button key={idx} className="header__auth--btn">
+              {btn.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;

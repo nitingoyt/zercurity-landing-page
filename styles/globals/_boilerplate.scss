@@ -1,0 +1,76 @@
+@use "../utils";
+
+html {
+  box-sizing: border-box;
+  font-size: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1170px;
+  margin: 0 auto;
+  // padding: 0 2rem;
+}
+.container-fluid {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+// Body styles
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-dm-sans), sans-serif;
+  color: var(--text-color);
+  background-color: #f5f5f5;
+  line-height: 1.6;
+}
+
+h1,h2,h3 {
+  font-family: var(--font-urbanist), sans-serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+// Links
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// Form elements
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input {
+  &:focus {
+    outline: none;
+  }
+}
+
+// Lists
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}

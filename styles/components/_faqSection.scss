@@ -1,0 +1,125 @@
+@use "../globals/boilerplate";
+@use "../utils/breakpoints" as bp;
+@use "../globals" as globals;
+
+.faq {
+  @extend .container-fluid;
+  margin-top: 100px;
+  position: relative;
+
+  &__container {
+    @extend .container;
+    display: grid;
+  }
+  //   top section {with icon title and subheading}
+  &__top {
+    justify-items: center;
+    margin-bottom: 100px;
+
+    &--icon {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      margin-bottom: 35px;
+    }
+
+    &--title {
+      font-size: 36px;
+      line-height: 46px;
+      font-weight: globals.$fw-bold;
+      letter-spacing: 0%;
+      margin-bottom: 38px;
+    }
+
+    &--desc {
+      color: #333333;
+      text-align: center;
+      max-width: 300px;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: globals.$fw-regular;
+      letter-spacing: 0%;
+      margin: 0;
+    }
+  }
+
+  //   card-section for faq-ques&ans
+  &__cardcontainer {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 80px;
+    gap: 20px;
+    overflow: hidden;
+
+    @include bp.tablet {
+      grid-template-columns: 1fr 1fr;
+    }
+    @include bp.mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    max-width: 377px;
+    max-height: 388px;
+    display: flex;
+    padding: 2rem 2rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0px 4px 15px rgba(139, 139, 139, 0.25);
+    border-radius: 5px;
+
+    &--icon {
+      width: auto;
+      justify-content: center;
+      margin-bottom: 35px;
+    }
+
+    &--img {
+      height: 45px;
+      width: 45px;
+      object-fit: contain;
+    }
+
+    &--title {
+      font-size: 24px;
+      line-height: 34px;
+      letter-spacing: 0%;
+      font-weight: globals.$fw-bold;
+      margin-bottom: 35px;
+      margin-top: 0;
+    }
+
+    &--desc {
+      max-width: 277px;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0%;
+      font-weight: globals.$fw-regular;
+      margin-bottom: 31px;
+    }
+  }
+
+  &__bottom {
+    justify-self: center;
+    &--btn {
+      border: none;
+      max-width: 165px;
+      padding: 14px 34px;
+      font-weight: globals.$fw-bold;
+      font-family: var(--font-urbanist);
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0%;
+      border: 1px solid #ffffff;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      background-image: linear-gradient(to bottom, #002987, #006dd5);
+    }
+  }
+}
