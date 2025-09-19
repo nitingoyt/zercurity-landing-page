@@ -223,12 +223,8 @@
     z-index: 0;
 
     @include bp.tablet {
-      height: 55vh;
-    }
-
-    @include bp.mobile {
-      height: 55vh;
-      // max-width: 700px;
+      object-fit: cover;
+      left: 0;
     }
   }
 }

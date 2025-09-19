@@ -428,7 +428,8 @@ p {
 }
 @media (max-width: 767px) {
   .hero__bg--top {
-    height: 40vh;
+    -o-object-fit: cover;
+       object-fit: cover;
   }
 }
 .hero__bg--bottom {
@@ -444,7 +445,8 @@ p {
 }
 @media (max-width: 767px) {
   .hero__bg--bottom {
-    height: 50vh;
+    -o-object-fit: cover;
+       object-fit: cover;
   }
 }
 
@@ -1570,11 +1572,8 @@ p {
 }
 @media (max-width: 1023px) {
   .footer__bg {
-    height: 55vh;
-  }
-}
-@media (max-width: 767px) {
-  .footer__bg {
-    height: 55vh;
+    -o-object-fit: cover;
+       object-fit: cover;
+    left: 0;
   }
 }/*# sourceMappingURL=index.css.map */

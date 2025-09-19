@@ -6,7 +6,7 @@ import tech_icon from "./tech_icon.svg";
 import intel_logo from "./intel.svg";
 import aws_logo from "./aws.svg";
 import behance_logo from "./behance.svg";
-import facebook_logo from "./facebook.svg";
+import facebook_logo from "./Facebook.svg";
 import slack_logo from "./slack.svg";
 import ibm_logo from "./ibm.svg";
 
@@ -27,7 +27,7 @@ import faq_icon2 from "./faq_icon2.svg";
 import faq_icon3 from "./faq_icon3.svg";
 
 // footer icons
-import footer_bg from './footer_bg.png';
+import footer_bg from "./footer_bg.png";
 import email_icon from "./email_icon.svg";
 import email_icon2 from "./email_icon2.svg";
 import twitter_icon from "./twitter_icon.svg";
