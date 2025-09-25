@@ -9,6 +9,7 @@ import faqSection from "./home/faqSection";
 import footer from "./home/footer";
 import blog from "./blog/blog";
 
+// Defined changes
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
     complianceSection,
