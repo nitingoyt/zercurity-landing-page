@@ -1,0 +1,235 @@
+@use "../globals/boilerplate";
+@use "../utils/breakpoints" as bp;
+@use "../globals" as globals;
+
+.faq {
+  @extend .container-fluid;
+  margin-top: 100px;
+  position: relative;
+
+  @include bp.tablet {
+    margin-top: 70px;
+  }
+  @include bp.mobile {
+    margin-top: 50px;
+  }
+
+  &__container {
+    @extend .container;
+    display: grid;
+  }
+  //   top section {with icon title and subheading}
+  &__top {
+    justify-items: center;
+    margin-bottom: 100px;
+
+    @include bp.tablet {
+      margin-bottom: 60px;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    @include bp.mobile {
+      margin-bottom: 40px;
+      padding: 0 1rem;
+    }
+
+    &--icon {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      margin-bottom: 35px;
+
+      @include bp.mobile {
+        margin-bottom: 20px;
+      }
+    }
+
+    &--title {
+      font-size: 36px;
+      line-height: 46px;
+      font-weight: globals.$fw-bold;
+      letter-spacing: 0%;
+      margin-bottom: 38px;
+
+      @include bp.tablet {
+        font-size: 28px;
+        line-height: 36px;
+        margin-bottom: 28px;
+      }
+
+      @include bp.mobile {
+        font-size: 24px;
+        line-height: 32px;
+        margin-bottom: 20px;
+      }
+    }
+
+    &--desc {
+      color: #333333;
+      text-align: center;
+      max-width: 300px;
+      font-size: 16px;
+      line-height: 26px;
+      font-weight: globals.$fw-regular;
+      letter-spacing: 0%;
+      margin: 0;
+
+      @include bp.tablet {
+        font-size: 15px;
+        line-height: 24px;
+      }
+
+      @include bp.mobile {
+        font-size: 14px;
+        line-height: 22px;
+      }
+    }
+  }
+
+  //   card-section for faq-ques&ans
+  &__cardcontainer {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: 10px;
+    margin-bottom: 70px;
+    gap: 20px;
+    overflow: hidden;
+
+   
+
+    @include bp.tablet {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      justify-items: center;
+    }
+
+    @include bp.mobile {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      justify-items: center;
+      padding: 0 1rem;
+      padding-bottom: 10px;
+      margin-bottom: 40px;
+    }
+  }
+
+  &__card {
+    max-width: 377px;
+    max-height: 388px;
+    display: flex;
+    padding: 2rem 2rem;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 5px;
+    overflow: hidden;
+
+     &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    @include bp.tablet {
+      padding: 1.5rem;
+    }
+
+    @include bp.mobile {
+      padding: 1.25rem;
+    }
+
+    &--icon {
+      width: auto;
+      justify-content: center;
+      margin-bottom: 35px;
+
+      @include bp.mobile {
+        margin-bottom: 20px;
+      }
+    }
+
+    &--img {
+      height: 45px;
+      width: 45px;
+      object-fit: contain;
+
+      @include bp.mobile {
+        height: 36px;
+        width: 36px;
+      }
+    }
+
+    &--title {
+      font-size: 24px;
+      line-height: 34px;
+      letter-spacing: 0%;
+      font-weight: globals.$fw-bold;
+      margin-bottom: 35px;
+      margin-top: 0;
+
+      @include bp.tablet {
+        font-size: 20px;
+        line-height: 30px;
+        margin-bottom: 24px;
+      }
+
+      @include bp.mobile {
+        font-size: 18px;
+        line-height: 26px;
+        margin-bottom: 20px;
+      }
+    }
+
+    &--desc {
+      max-width: 277px;
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0%;
+      font-weight: globals.$fw-regular;
+      margin-bottom: 31px;
+
+      @include bp.tablet {
+        font-size: 15px;
+        line-height: 26px;
+      }
+
+      @include bp.mobile {
+        font-size: 14px;
+        line-height: 24px;
+      }
+    }
+  }
+
+  &__bottom {
+    justify-self: center;
+    &--btn {
+      border: none;
+      max-width: 165px;
+      padding: 14px 34px;
+      font-weight: globals.$fw-bold;
+      font-family: var(--font-urbanist);
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0%;
+      border: 1px solid #ffffff;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      background-image: linear-gradient(to bottom, #002987, #006dd5);
+
+      &:hover {
+        background-image: linear-gradient(to top, #002987, #006dd5);
+      }
+
+      @include bp.mobile {
+        padding: 12px 24px;
+        font-size: 13px;
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+@use "../globals/boilerplate";
+@use "../utils/breakpoints" as bp;
+@use "../globals" as globals;
+
+.sponsers {
+  @extend .container-fluid;
+  margin-top: 100px;
+
+  @include bp.tablet {
+    margin-top: 70px;
+  }
+  @include bp.mobile {
+    margin-top: 50px;
+  }
+
+  &__container {
+    @extend .container;
+
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    // gap: 100px;
+  }
+  
+  &__iconwrapper {
+    padding-inline: 70px;
+    max-height: 60px;
+    align-self: center;
+
+    @include bp.tablet {
+      padding-inline: 40px;
+    }
+
+    @include bp.mobile {
+      padding-inline: 20px;
+      max-height: 45px;
+    }
+  }
+
+  &__icon {
+    object-fit: contain;
+    width: auto;
+    height: 100%;
+
+      @include bp.mobile {
+      max-height: 40px;
+    }
+  }
+}
+
+

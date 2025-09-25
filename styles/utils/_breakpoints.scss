@@ -1,0 +1,128 @@
+// $bp-xs: 0px;
+// $bp-sm: 576px;
+// $bp-max-md: 767px;
+// $bp-md: 768px;
+// $bp-lg: 992px;
+// $bp-md-ex: 1024px;
+// $bp-lg-ex: 1200px;
+// $bp-xl: 1280px;
+// $bp-xxl: 1440px;
+
+// @mixin mobile($size: $bp-sm) {
+//   @media (max-width: $size) {
+//     @content;
+//   }
+// }
+
+// @mixin mobileLandscape {
+//   @media (min-width: ($bp-sm + 1px)) and (max-width: $bp-max-md) {
+//     @content;
+//   }
+// }
+
+// @mixin allMobile($size: $bp-max-md) {
+//   @media (max-width: $size) {
+//     @content;
+//   }
+// }
+
+// @mixin tablet(
+//   $size: (
+//     $bp-md-ex - 1px,
+//   )
+// ) {
+//   @media (max-width: $size) {
+//     @content;
+//   }
+// }
+
+// @mixin tabletLandscape {
+//   @media (min-width: ($bp-lg)) and (max-width: ($bp-md-ex - 2px)) {
+//     @content;
+//   }
+// }
+
+// @mixin smallDesktop(
+//   $size: (
+//     $bp-lg-ex - 1px,
+//   )
+// ) {
+//   @media (max-width: $size) {
+//     @content;
+//   }
+// }
+
+// @mixin medDesktop(
+//   $size: (
+//     $bp-xxl - 1px,
+//   )
+// ) {
+//   @media (max-width: $size) {
+//     @content;
+//   }
+// }
+
+// -----------------------------
+// Breakpoints
+// -----------------------------
+$bp-xs: 0px;
+$bp-sm: 576px; //  (phones)
+$bp-md: 768px; // Medium devices (tablets)
+$bp-lg: 1024px; // Large devices (small laptops)
+$bp-xl: 1200px; // Extra large devices (desktops)
+$bp-xxl: 1440px; // 2K monitors
+
+// Helper ranges (max-width caps)
+$bp-sm-max: ($bp-md - 1px); // Up to tablets
+$bp-md-max: ($bp-lg - 1px); // Up to small laptops
+$bp-lg-max: ($bp-xl - 1px); // Up to desktops
+$bp-xl-max: ($bp-xxl - 1px); // Up to 2K
+
+// small mobiles
+@mixin smallmobile {
+  @media (max-width: ($bp-sm - 176px)) {
+    @content;
+  }
+}
+
+// Mobile only
+@mixin mobile {
+  @media (max-width: $bp-sm-max) {
+    @content;
+  }
+}
+
+// Tablet portrait & smaller
+@mixin tablet {
+  @media (max-width: $bp-md-max) {
+    @content;
+  }
+}
+
+// Tablet landscape / small laptops
+@mixin tabletLandscape {
+  @media (min-width: $bp-md) and (max-width: $bp-lg-max) {
+    @content;
+  }
+}
+
+// Small desktops
+@mixin smallDesktop {
+  @media (max-width: $bp-lg-max) {
+    @content;
+  }
+}
+
+// Medium desktops
+@mixin medDesktop {
+  @media (max-width: $bp-xl-max) {
+    @content;
+  }
+}
+
+// Large desktops
+@mixin largeDesktop {
+  @media (max-width: $bp-xxl-max) {
+    @content;
+  }
+}
