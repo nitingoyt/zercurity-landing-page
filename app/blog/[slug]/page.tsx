@@ -11,12 +11,14 @@ interface Blog {
   content?: string;
 }
 
-// Next.js automatically provides `params` as a prop to the server component
-export default async function BlogDetailPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+// In app directory, dynamic route params are passed like this:
+type Props = {
+  params: {
+    slug: string;
+  };
+};
+
+export default async function BlogDetailPage({ params }: Props) {
   const { slug } = params;
 
   let blog: Blog | null = null;
