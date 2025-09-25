@@ -3,7 +3,7 @@ import complianceSection from "./home/complianceSection";
 import hero from "./home/hero";
 import navbar from "./home/navbar";
 import services from "./home/services";
-import sponsers from "./home/Sponsers";
+import sponsers from "./home/sponsers";
 import techSection from "./home/techSection";
 import faqSection from "./home/faqSection";
 import footer from "./home/footer";
