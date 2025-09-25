@@ -10,7 +10,6 @@ import Services from "./Services";
 import TechSection from "./TechSection";
 import Sponsers from "./Sponsers";
 import Navbar from "./Navbar";
-import BlogCard from "../Blog/BlogCard";
 
 // Map _type to React component
 const SECTION_COMPONENTS = {
@@ -22,7 +21,6 @@ const SECTION_COMPONENTS = {
   TechSection,
   Sponsers,
   Navbar,
-  BlogCard
 };
 
 export default function UniversalPageRenderer({
@@ -40,7 +38,6 @@ export default function UniversalPageRenderer({
 
         const Component = SECTION_COMPONENTS[typeKey];
 
-  
         const fallbackData = typeKey ? fallbackAssets[typeKey] || {} : {};
         const sectionData = section || fallbackData;
 

@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import { sanityFetch } from "../../../sanity/lib/sanityFetch";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,36 +15,35 @@ interface Blog {
   content?: string;
 }
 
-// The slug param comes from Next.js App Router
-interface Props {
-  params: {
-    slug: string;
-  };
-}
+export default function BlogDetailPage() {
+  const { slug } = useParams();
+  const [blog, setBlog] = useState<Blog | null>(null);
 
-export default async function BlogDetailPage({ params }: Props) {
-  const { slug } = params;
+  useEffect(() => {
+    const fetchBlog = async () => {
+      if (!slug) return;
 
-  let blog: Blog | null = null;
+      try {
+        const data: Blog = await sanityFetch({
+          query: `*[_type == "blog" && slug.current == $slug][0]{
+            title,
+            excerpt,
+            "image": image.asset->url,
+            category,
+            content
+          }`,
+          params: { slug },
+        });
+        setBlog(data);
+      } catch (error) {
+        console.error("Error fetching blog detail:", error);
+      }
+    };
 
-  try {
-    blog = await sanityFetch({
-      query: `*[_type == "blog" && slug.current == $slug][0]{
-        title,
-        excerpt,
-        "image": image.asset->url,
-        category,
-        content
-      }`,
-      params: { slug },
-    });
-  } catch (error) {
-    console.error("Error fetching blog detail:", error);
-  }
+    fetchBlog();
+  }, [slug]);
 
-  if (!blog) {
-    return <p className="p-10 text-center">Blog not found.</p>;
-  }
+  if (!blog) return <p className="p-10 text-center">Loading...</p>;
 
   return (
     <article className="max-w-4xl mx-auto py-12 px-6 container relative">
