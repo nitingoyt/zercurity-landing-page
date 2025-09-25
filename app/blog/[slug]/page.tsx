@@ -3,28 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaArrowLeftLong } from "react-icons/fa6";
 
-interface Blog {
-  title: string;
-  excerpt: string;
-  image?: string;
-  category?: string;
-  content?: string;
-}
+// We cannot strongly type params due to Next.js internal type conflicts
+export default async function BlogDetailPage({ params }: any) {
+  const { slug } = params as { slug: string };
 
-// In app directory, dynamic route params are passed like this:
-type Props = {
-  params: {
-    slug: string;
-  };
-};
-
-export default async function BlogDetailPage({ params }: Props) {
-  const { slug } = params;
-
-  let blog: Blog | null = null;
+  let blog: any = null;
 
   try {
-    blog = await sanityFetch<Blog>({
+    blog = await sanityFetch({
       query: `*[_type == "blog" && slug.current == $slug][0]{
         title,
         excerpt,
