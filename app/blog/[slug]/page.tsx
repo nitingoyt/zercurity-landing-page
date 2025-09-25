@@ -11,11 +11,12 @@ interface Blog {
   content?: string;
 }
 
-interface PageProps {
+// Next.js automatically provides `params` as a prop to the server component
+export default async function BlogDetailPage({
+  params,
+}: {
   params: { slug: string };
-}
-
-export default async function BlogDetailPage({ params }: PageProps) {
+}) {
   const { slug } = params;
 
   let blog: Blog | null = null;
