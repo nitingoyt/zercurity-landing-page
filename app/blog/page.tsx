@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { sanityFetch } from "../../sanity/lib/sanityFetch";
 import BlogCard from "../../components/Blog/BlogCard";
 import Link from "next/link";
@@ -14,29 +11,23 @@ interface Blog {
   category?: string;
 }
 
-export default function BlogPage() {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
 
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        const data: Blog[] = await sanityFetch({
-          query: `*[_type == "blog"] | order(publishedAt desc){
-            title,
-            "slug": slug.current,
-            excerpt,
-            "image": image.asset->url,
-            category
-          }`,
-        });
-        setBlogs(data);
-      } catch (error) {
-        console.error("Error fetching blogs:", error);
-      }
-    };
+export default async function BlogPage() {
+  let blogs: Blog[] = [];
 
-    fetchBlogs();
-  }, []);
+  try {
+    blogs = await sanityFetch({
+      query: `*[_type == "blog"] | order(publishedAt desc){
+        title,
+        "slug": slug.current,
+        excerpt,
+        "image": image.asset->url,
+        category
+      }`,
+    });
+  } catch (error) {
+    console.error("Error fetching blogs:", error);
+  }
 
   return (
     <section className="blog-page py-10 px-6">
