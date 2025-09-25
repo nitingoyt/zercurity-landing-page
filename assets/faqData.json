@@ -1,0 +1,42 @@
+[
+  {
+    "_type": "faqSection",
+    "faq_icon": {
+      "_type": "image",
+      "asset": {
+        "_type": "reference",
+        "_ref": "hero_faq_topicon_asset_id"
+      }
+    },
+    "heading": "Frequently Asked Questions",
+    "subheading": "You can send an email with your questions and we’ll give you our answer",
+    "faqs": [
+      {
+        "question": "What is Zercurity?",
+        "answer": "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
+        "icon": {
+          "_type": "image",
+          "asset": {
+            "_type": "reference",
+            "_ref": "faq_icon1_asset_id"
+          }
+        }
+      },
+      {
+        "question": "Who is Zercurity for?",
+        "answer": "The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using making it look English.",
+        "icon": {
+          "_type": "image",
+          "asset": {
+            "_type": "reference",
+            "_ref": "faq_icon2_asset_id"
+          }
+        }
+      }
+    ],
+    "button": {
+      "text": "SHOW MORE",
+      "link": "/faq"
+    }
+  }
+]
