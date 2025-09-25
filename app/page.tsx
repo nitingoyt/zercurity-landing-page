@@ -2,7 +2,6 @@ import BlogCard from "../components/Blog/BlogCard";
 import UniversalPageRenderer from "../components/Home/UniversalPageRenderer";
 import LenisWrapper from "../components/LennisWrapper";
 import { sanityFetch } from "../sanity/lib/sanityFetch";
-import BlogDetailPage from "./blog/[slug]/page";
 
 // Server Component
 export default async function Home() {
@@ -37,7 +36,6 @@ export default async function Home() {
     sponsers,
     footer,
     BlogCard,
-    BlogDetailPage,
   ];
 
   // Wrap the renderer in a Lenis wrapper if smooth scroll is needed
