@@ -79,7 +79,7 @@
     height: 45px;
     justify-content: center;
     align-items: center;
-    // padding: 13px 20px 13px 40px;
+    overflow: hidden;
 
     @include bp.tablet {
       width: 100%;
@@ -100,6 +100,7 @@
 
     input {
       flex: 1;
+      position: relative;
       border: none;
       outline: none;
       justify-items: center;
@@ -108,15 +109,22 @@
       font-weight: globals.$fw-regular;
       font-size: 16px;
       line-height: 20px;
-      transform: translateX(40%);
-      
+
       &::placeholder {
         color: #464646;
-      }
-      
-      @include bp.mobile {
-        transform: translateX(30%);
+        transform: translateX(250%);
+        display: inline-block;
 
+        @include bp.tablet {
+          transform: translateX(60%);
+        }
+        @include bp.mobile {
+          transform: translateX(30%);
+        }
+      }
+
+      @include bp.mobile {
+        transform: translateX(10%);
       }
     }
   }
