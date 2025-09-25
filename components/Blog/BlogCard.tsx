@@ -2,9 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-const BlogCard = ({ slug, title, excerpt, image }) => {
+interface BlogCardProps {
+  slug: string;
+  title: string;
+  excerpt: string;
+  image?: string;
+}
+
+const BlogCard: React.FC<BlogCardProps> = ({ slug, title, excerpt, image }) => {
   return (
-    <div className="blog__card  rounded-xl overflow-hidden shadow-md hover:shadow-md hover:scale-105  transition container">
+    <div className="blog__card rounded-xl overflow-hidden shadow-md hover:shadow-md hover:scale-105 transition container">
       {/* Image */}
       {image && (
         <div className="blog__card--image">

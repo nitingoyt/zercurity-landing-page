@@ -7,14 +7,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaArrowLeftLong } from "react-icons/fa6";
 
+interface Blog {
+  title: string;
+  excerpt: string;
+  image?: string;
+  category?: string;
+  content?: string;
+}
+
 export default function BlogDetailPage() {
   const { slug } = useParams();
-  const [blog, setBlog] = useState(null);
+  const [blog, setBlog] = useState<Blog | null>(null);
 
   useEffect(() => {
     const fetchBlog = async () => {
+      if (!slug) return;
+
       try {
-        const data = await sanityFetch({
+        const data: Blog = await sanityFetch({
           query: `*[_type == "blog" && slug.current == $slug][0]{
             title,
             excerpt,
@@ -38,7 +48,7 @@ export default function BlogDetailPage() {
   return (
     <article className="max-w-4xl mx-auto py-12 px-6 container relative">
       <Link
-        href={"/blog"}
+        href="/blog"
         className="absolute text-xl top-0 flex items-center gap-1"
       >
         <FaArrowLeftLong />
@@ -70,9 +80,7 @@ export default function BlogDetailPage() {
       </div>
 
       <div className="prose prose-lg prose-blue mx-auto mt-10 leading-relaxed">
-        <p  className="mb-4 text-gray-700">
-          {blog.content}
-        </p>
+        {blog.content && <p className="mb-4 text-gray-700">{blog.content}</p>}
       </div>
 
       <div className="mt-12 pt-6 border-t text-center">
