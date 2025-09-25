@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaArrowLeftLong } from "react-icons/fa6";
 
-// We cannot strongly type params due to Next.js internal type conflicts
+
 export default async function BlogDetailPage({ params }: any) {
   const { slug } = params as { slug: string };
 
