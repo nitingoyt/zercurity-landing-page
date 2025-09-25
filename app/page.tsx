@@ -2,9 +2,9 @@ import UniversalPageRenderer from "../components/Home/UniversalPageRenderer";
 import LenisWrapper from "../components/LennisWrapper";
 import { sanityFetch } from "../sanity/lib/sanityFetch";
 
-// Server Component
+
 export default async function Home() {
-  // Fetch all sections from Sanity
+
   const [
     navbar,
     hero,
@@ -36,7 +36,7 @@ export default async function Home() {
     footer,
   ];
 
-  // Wrap the renderer in a Lenis wrapper if smooth scroll is needed
+  
   return (
     <LenisWrapper>
       <UniversalPageRenderer sections={sectionsData} />

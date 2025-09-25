@@ -11,7 +11,7 @@ interface BlogCardProps {
 
 const BlogCard: React.FC<BlogCardProps> = ({ slug, title, excerpt, image }) => {
   return (
-    <div className="blog__card rounded-xl overflow-hidden shadow-md hover:shadow-md hover:scale-105 transition container">
+    <div className="blog__card rounded-xl overflow-hidden shadow-md hover:shadow-md hover:scale-105 transition container flex flex-col">
       {/* Image */}
       {image && (
         <div className="blog__card--image">
@@ -26,22 +26,24 @@ const BlogCard: React.FC<BlogCardProps> = ({ slug, title, excerpt, image }) => {
       )}
 
       {/* Content */}
-      <div className="p-4">
+      <div className="p-4 flex flex-col flex-1">
         {title && (
           <h3 className="blog__card--title text-lg font-semibold">{title}</h3>
         )}
 
         {excerpt && (
-          <p className="blog__card--excerpt text-sm text-gray-600 mt-2">
+          <p className="blog__card--excerpt text-sm text-gray-600 pt-4 pb-4">
             {excerpt}
           </p>
         )}
 
-        <Link href={`/blog/${slug}`}>
-          <button className="mt-4 text-sm text-blue-600 font-medium hover:underline cursor-pointer">
-            Read More
-          </button>
-        </Link>
+        <div className="mt-auto">
+          <Link href={`/blog/${slug}`}>
+            <button className="relative text-sm text-blue-600 font-medium hover:underline cursor-pointer">
+              Read More
+            </button>
+          </Link>
+        </div>
       </div>
     </div>
   );

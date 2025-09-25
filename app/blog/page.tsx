@@ -32,7 +32,7 @@ export default async function BlogPage() {
   return (
     <section className="blog-page py-10 px-6">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold mb-8">Our Blogs</h1>
+        <h1 className="flex text-3xl font-bold mb-8 justify-center">Our Blogs</h1>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {blogs?.map((blog) => (
             <BlogCard key={blog.slug} {...blog} />
@@ -43,7 +43,7 @@ export default async function BlogPage() {
           className="absolute text-xl top-0 cursor-pointer flex justify-center gap-1"
         >
           <FaArrowLeftLong className="relative text-xl self-center" />
-          <span className="relative text-xl align-middle">HOME</span>
+          <span className="relative text-lg font-bold align-middle">HOME</span>
         </Link>
       </div>
     </section>
