@@ -1,6 +1,6 @@
-@use "../globals/boilerplate";
-@use "../utils/breakpoints" as bp;
-@use "../globals" as globals;
+@use "../../globals/boilerplate";
+@use "../../utils/breakpoints" as bp;
+@use "../../globals" as globals;
 
 .compliance {
   @extend .container-fluid;

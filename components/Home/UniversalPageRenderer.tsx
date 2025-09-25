@@ -10,6 +10,8 @@ import Services from "./Services";
 import TechSection from "./TechSection";
 import Sponsers from "./Sponsers";
 import Navbar from "./Navbar";
+import HeaderBlog from "../Blog/HeaderBlog";
+import FooterBlog from "../Blog/FooterBlog";
 
 // Map _type to React component
 const SECTION_COMPONENTS = {
@@ -21,6 +23,8 @@ const SECTION_COMPONENTS = {
   TechSection,
   Sponsers,
   Navbar,
+  // HeaderBlog,
+  // FooterBlog,
 };
 
 export default function UniversalPageRenderer({

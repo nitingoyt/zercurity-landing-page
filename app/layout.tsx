@@ -1,5 +1,5 @@
   import { DM_Sans, Urbanist } from "next/font/google";
-  import "../styles/index.css";
+  import "./globals.css";
   import type { Metadata } from "next";
 
   const dm_sans = DM_Sans({

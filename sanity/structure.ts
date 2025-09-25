@@ -42,6 +42,24 @@ export const structure: StructureResolver = (S) =>
             ])
         ),
 
+      S.listItem()
+        .title("Blogs")
+        .child(
+          S.list()
+            .title("Blog Content")
+            .items([
+              S.listItem()
+                .title("Header Blog")
+                .child(S.documentTypeList("headerBlog").title("Header Blog")),
+              S.listItem()
+                .title("Blog")
+                .child(S.documentTypeList("blog").title("Blog")),
+              S.listItem()
+                .title("Footer Blog")
+                .child(S.documentTypeList("footerBlog").title("Footer Blog")),
+            ])
+        ),
+
       ...S.documentTypeListItems().filter(
         (item) =>
           ![
@@ -53,6 +71,9 @@ export const structure: StructureResolver = (S) =>
             "techSection",
             "sponsers",
             "footer",
+            "blog",
+            "headerBlog",
+            "footerBlog"
           ].includes(item.getId())
       ),
     ]);

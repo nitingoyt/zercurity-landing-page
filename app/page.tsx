@@ -14,6 +14,9 @@ export default async function Home() {
     techSection,
     sponsers,
     footer,
+    headerBlog,
+    footerBlog,
+    
   ] = await Promise.all([
     sanityFetch({ query: '*[_type == "navbar"][0]' }),
     sanityFetch({ query: '*[_type == "hero"][0]' }),
@@ -23,6 +26,8 @@ export default async function Home() {
     sanityFetch({ query: '*[_type == "techSection"][0]' }),
     sanityFetch({ query: '*[_type == "sponsers"][0]' }),
     sanityFetch({ query: '*[_type == "footer"][0]' }),
+    sanityFetch({ query: '*[_type == "headerBlog"][0]' }),
+    sanityFetch({ query: '*[_type == "footerBlog"][0]' }),
   ]);
 
   const sectionsData = [
@@ -34,6 +39,8 @@ export default async function Home() {
     techSection,
     sponsers,
     footer,
+    // headerBlog,
+    // footerBlog,
   ];
 
   
