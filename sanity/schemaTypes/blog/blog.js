@@ -39,7 +39,11 @@ export default {
     {
       name: "content",
       title: "Content",
-      type: "string",
+      type: "array",
+      of: [
+         { type: "block" },
+        { type: "image" }, 
+      ]
     },
     {
       name: "publishedAt",

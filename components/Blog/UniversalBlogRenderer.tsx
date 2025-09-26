@@ -4,12 +4,14 @@ import React from "react";
 import { urlFor } from "../../sanity/lib/image";
 import HeaderBlog from "./HeaderBlog";
 import FooterBlog from "./FooterBlog";
-import BlogListSection from "./BlogListSection"; 
+import BlogListSection from "./BlogListSection";
+import BlogDetailSection from "./BlogDetailSection";
 
 const BLOG_SECTION_COMPONENTS: Record<string, React.FC<any>> = {
   HeaderBlog,
   FooterBlog,
   BlogListSection,
+  BlogDetailSection,
 };
 
 export default function UniversalBlogRenderer({

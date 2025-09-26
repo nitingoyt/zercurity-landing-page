@@ -1,8 +1,8 @@
+import { PortableText } from "next-sanity";
 import { sanityFetch } from "../../../sanity/lib/sanityFetch";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowLeftLong } from "react-icons/fa6";
-
 
 export default async function BlogDetailPage({ params }: any) {
   const { slug } = params as { slug: string };
@@ -60,8 +60,8 @@ export default async function BlogDetailPage({ params }: any) {
         <p className="text-gray-500">{blog.excerpt}</p>
       </div>
 
-      <div className="prose prose-lg prose-blue mx-auto mt-10 leading-relaxed">
-        {blog.content && <p className="mb-4 text-gray-700">{blog.content}</p>}
+       <div className="prose prose-lg prose-blue mx-auto mt-10 leading-relaxed">
+        {blog.content && <PortableText value={blog.content} />}
       </div>
 
       <div className="mt-12 pt-6 border-t text-center">
