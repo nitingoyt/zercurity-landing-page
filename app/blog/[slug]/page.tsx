@@ -89,10 +89,8 @@
 import { sanityFetch } from "../../../sanity/lib/sanityFetch";
 import UniversalBlogRenderer from "../../../components/Blog/UniversalBlogRenderer";
 
-export default async function BlogDetailPage(props: {
-  params: { slug: string };
-}) {
-  const { slug } = await props.params;
+export default async function BlogDetailPage({ params }: any) {
+  const { slug } = await params as { slug: string };
 
   const [headerBlog, blog, footerBlog] = await Promise.all([
     sanityFetch({ query: '*[_type == "headerBlog"][0]' }),
@@ -117,7 +115,7 @@ export default async function BlogDetailPage(props: {
 
   const sectionsData = [
     headerBlog,
-    {  _type: "blogDetailSection",...blog },
+    { _type: "blogDetailSection", ...blog },
     footerBlog,
   ];
 
