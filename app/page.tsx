@@ -13,10 +13,7 @@ export default async function Home() {
     faq,
     techSection,
     sponsers,
-    footer,
-    headerBlog,
-    footerBlog,
-    
+    footer,   
   ] = await Promise.all([
     sanityFetch({ query: '*[_type == "navbar"][0]' }),
     sanityFetch({ query: '*[_type == "hero"][0]' }),
@@ -39,8 +36,6 @@ export default async function Home() {
     techSection,
     sponsers,
     footer,
-    // headerBlog,
-    // footerBlog,
   ];
 
   

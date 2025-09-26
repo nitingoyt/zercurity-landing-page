@@ -10,6 +10,7 @@ import footer from "./home/footer";
 import blog from "./blog/blog";
 import headerBlog from "./blog/headerBlog";
 import footerBlog from "./blog/footerBlog";
+import blockContent from "./blockContent";
 
 
 export const schema: { types: SchemaTypeDefinition[] } = {
@@ -25,5 +26,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     blog,
     headerBlog,
     footerBlog,
+    blockContent,
   ],
 };

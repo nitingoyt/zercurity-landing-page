@@ -1,15 +1,15 @@
 "use client";
 
+import { PortableText } from "next-sanity";
 import Image from "next/image";
-import Link from "next/link";
-import { FaArrowLeftLong } from "react-icons/fa6";
+import components from "./Components";
 
 interface BlogDetailProps {
   title: string;
   excerpt: string;
   image?: string;
   category?: string;
-  content?: string;
+  content?: any;
 }
 
 export default function BlogDetailSection({
@@ -20,12 +20,7 @@ export default function BlogDetailSection({
   content,
 }: BlogDetailProps) {
   return (
-    <article className="max-w-4xl mx-auto py-12 px-6 container relative">
-      {/* <Link href="/blog" className="absolute text-xl top-0 flex items-center gap-1">
-        <FaArrowLeftLong />
-        Blog
-      </Link> */}
-
+    <article className="max-w-4xl mx-auto py-12 px-6 container relative pt-[80px]">
       {image && (
         <div className="relative w-full h-[400px] mb-8">
           <Image
@@ -49,7 +44,9 @@ export default function BlogDetailSection({
       </div>
 
       <div className="prose prose-lg prose-blue mx-auto mt-10 leading-relaxed">
-        {content && <p className="mb-4 text-gray-700">{content}</p>}
+        {content && (
+          <PortableText value={content} components={components} />
+        )}
       </div>
 
       <div className="mt-12 pt-6 border-t text-center">

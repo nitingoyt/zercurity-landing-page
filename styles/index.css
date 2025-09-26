@@ -1614,4 +1614,222 @@ p {
        object-fit: cover;
     left: 0;
   }
+}
+
+.footer {
+  position: relative;
+  width: 100%;
+  color: #ffffff;
+  margin-top: 30px;
+  padding-bottom: 3rem;
+  z-index: 5;
+  overflow: hidden;
+  /* -------------------- TOP -------------------- */
+  /* -------------------- BOTTOM -------------------- */
+}
+@media (max-width: 1023px) {
+  .footer {
+    margin-top: 70px;
+  }
+}
+@media (max-width: 767px) {
+  .footer {
+    margin-top: 50px;
+  }
+}
+.footer__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 5;
+  margin-top: 40px;
+  padding-bottom: 40px;
+  padding-top: 40px;
+}
+.footer__top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+.footer__top--iconwrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff5a00 0%, #ff9b00 100%);
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer__top--icon {
+  width: 30px;
+  height: 30px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.footer__top--title {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 38px;
+  letter-spacing: 0%;
+  margin: 0;
+  margin-top: 35px;
+}
+@media (max-width: 767px) {
+  .footer__top--title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+.footer__inputwrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 35px;
+  background: #ffffff;
+  border-radius: 5px;
+  width: 462px;
+  height: 45px;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+@media (max-width: 1023px) {
+  .footer__inputwrapper {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .footer__inputwrapper {
+    width: 100%;
+  }
+}
+.footer__inputwrapper--icon {
+  position: absolute;
+  left: 0;
+  margin-left: 15px;
+  color: #ddd8d7;
+  width: 24px;
+  height: 24px;
+}
+.footer__inputwrapper input {
+  flex: 1;
+  position: relative;
+  color: black;
+  border: none;
+  outline: none;
+  justify-items: center;
+  align-items: center;
+  background-color: transparent;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+}
+.footer__inputwrapper input::-moz-placeholder {
+  color: #464646;
+  transform: translateX(250%);
+  display: inline-block;
+}
+.footer__inputwrapper input::placeholder {
+  color: #464646;
+  transform: translateX(250%);
+  display: inline-block;
+}
+@media (max-width: 1023px) {
+  .footer__inputwrapper input::-moz-placeholder {
+    transform: translateX(60%);
+  }
+  .footer__inputwrapper input::placeholder {
+    transform: translateX(60%);
+  }
+}
+@media (max-width: 767px) {
+  .footer__inputwrapper input::-moz-placeholder {
+    transform: translateX(30%);
+  }
+  .footer__inputwrapper input::placeholder {
+    transform: translateX(30%);
+  }
+}
+@media (max-width: 767px) {
+  .footer__inputwrapper input {
+    transform: translateX(10%);
+  }
+}
+.footer__bottom {
+  margin-top: 35px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  z-index: 5;
+}
+@media (max-width: 1023px) {
+  .footer__bottom {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
+@media (max-width: 767px) {
+  .footer__bottom {
+    gap: 15px;
+    margin-top: 50px;
+  }
+}
+.footer__socials {
+  display: flex;
+  gap: 18px;
+}
+.footer__socials .footer__socialicon {
+  width: 22px;
+  height: 22px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+.footer__socials .footer__socialicon:hover {
+  opacity: 1;
+}
+.footer__copyright {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0%;
+}
+@media (max-width: 767px) {
+  .footer__copyright {
+    font-size: 12px;
+  }
+}
+.footer__contactEmail {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0%;
+  color: #99c8ff;
+  opacity: 0.8;
+}
+@media (max-width: 767px) {
+  .footer__contactEmail {
+    font-size: 13px;
+  }
+}
+.footer__contactEmail:hover {
+  text-decoration: underline;
+}
+.footer__bg {
+  position: absolute;
+  bottom: 0;
+  z-index: 0;
+}
+@media (max-width: 1023px) {
+  .footer__bg {
+    -o-object-fit: cover;
+       object-fit: cover;
+    left: 0;
+  }
 }/*# sourceMappingURL=index.css.map */
