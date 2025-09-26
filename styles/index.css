@@ -13,13 +13,13 @@ html {
   box-sizing: inherit;
 }
 
-.container, .footer__container, .sponsers__container, .tech__container, .faq__container, .compliance__container, .services__container, .hero__container, .header {
+.container, .footerblog__container, .footer__container, .sponsers__container, .tech__container, .faq__container, .compliance__container, .services__container, .hero__container, .header {
   width: 100%;
   max-width: 1170px;
   margin: 0 auto;
 }
 
-.container-fluid, .footer, .sponsers, .tech, .faq, .compliance, .services, .hero {
+.container-fluid, .footerblog, .footer, .sponsers, .tech, .faq, .compliance, .services, .hero {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
@@ -1616,7 +1616,7 @@ p {
   }
 }
 
-.footer {
+.footerblog {
   position: relative;
   width: 100%;
   color: #ffffff;
@@ -1628,16 +1628,16 @@ p {
   /* -------------------- BOTTOM -------------------- */
 }
 @media (max-width: 1023px) {
-  .footer {
+  .footerblog {
     margin-top: 70px;
   }
 }
 @media (max-width: 767px) {
-  .footer {
+  .footerblog {
     margin-top: 50px;
   }
 }
-.footer__container {
+.footerblog__container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1647,13 +1647,13 @@ p {
   padding-bottom: 40px;
   padding-top: 40px;
 }
-.footer__top {
+.footerblog__top {
   display: flex;
   flex-direction: column;
   align-items: center;
   z-index: 5;
 }
-.footer__top--iconwrapper {
+.footerblog__top--iconwrapper {
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -1663,13 +1663,13 @@ p {
   align-items: center;
   justify-content: center;
 }
-.footer__top--icon {
+.footerblog__top--icon {
   width: 30px;
   height: 30px;
   -o-object-fit: contain;
      object-fit: contain;
 }
-.footer__top--title {
+.footerblog__top--title {
   font-weight: 700;
   font-size: 28px;
   line-height: 38px;
@@ -1678,12 +1678,12 @@ p {
   margin-top: 35px;
 }
 @media (max-width: 767px) {
-  .footer__top--title {
+  .footerblog__top--title {
     font-size: 22px;
     line-height: 30px;
   }
 }
-.footer__inputwrapper {
+.footerblog__inputwrapper {
   position: relative;
   display: flex;
   align-items: center;
@@ -1697,16 +1697,16 @@ p {
   overflow: hidden;
 }
 @media (max-width: 1023px) {
-  .footer__inputwrapper {
+  .footerblog__inputwrapper {
     width: 100%;
   }
 }
 @media (max-width: 767px) {
-  .footer__inputwrapper {
+  .footerblog__inputwrapper {
     width: 100%;
   }
 }
-.footer__inputwrapper--icon {
+.footerblog__inputwrapper--icon {
   position: absolute;
   left: 0;
   margin-left: 15px;
@@ -1714,7 +1714,7 @@ p {
   width: 24px;
   height: 24px;
 }
-.footer__inputwrapper input {
+.footerblog__inputwrapper input {
   flex: 1;
   position: relative;
   color: black;
@@ -1727,38 +1727,73 @@ p {
   font-size: 16px;
   line-height: 20px;
 }
-.footer__inputwrapper input::-moz-placeholder {
+.footerblog__inputwrapper input::-moz-placeholder {
   color: #464646;
   transform: translateX(250%);
   display: inline-block;
 }
-.footer__inputwrapper input::placeholder {
+.footerblog__inputwrapper input::placeholder {
   color: #464646;
   transform: translateX(250%);
   display: inline-block;
 }
 @media (max-width: 1023px) {
-  .footer__inputwrapper input::-moz-placeholder {
+  .footerblog__inputwrapper input::-moz-placeholder {
     transform: translateX(60%);
   }
-  .footer__inputwrapper input::placeholder {
+  .footerblog__inputwrapper input::placeholder {
     transform: translateX(60%);
   }
 }
 @media (max-width: 767px) {
-  .footer__inputwrapper input::-moz-placeholder {
+  .footerblog__inputwrapper input::-moz-placeholder {
     transform: translateX(30%);
   }
-  .footer__inputwrapper input::placeholder {
+  .footerblog__inputwrapper input::placeholder {
     transform: translateX(30%);
   }
 }
 @media (max-width: 767px) {
-  .footer__inputwrapper input {
+  .footerblog__inputwrapper input {
     transform: translateX(10%);
   }
 }
-.footer__bottom {
+.footerblog__btn {
+  margin-top: 35px;
+  max-width: 205px;
+  background: linear-gradient(180deg, #00b9e4 0%, #00e3ee 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 17px 61px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 10%;
+  text-transform: uppercase;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.footerblog__btn:hover {
+  background: linear-gradient(135deg, #0092bb 0%, #00f3ff 100%);
+}
+@media (max-width: 1023px) {
+  .footerblog__btn {
+    max-width: 180px;
+    padding: 15px 40px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 767px) {
+  .footerblog__btn {
+    width: 100%;
+    max-width: none;
+    padding: 14px 0;
+    font-size: 16px;
+    text-align: center;
+  }
+}
+.footerblog__bottom {
   margin-top: 35px;
   display: flex;
   justify-content: space-around;
@@ -1767,23 +1802,23 @@ p {
   z-index: 5;
 }
 @media (max-width: 1023px) {
-  .footer__bottom {
+  .footerblog__bottom {
     flex-direction: column;
     gap: 20px;
     text-align: center;
   }
 }
 @media (max-width: 767px) {
-  .footer__bottom {
+  .footerblog__bottom {
     gap: 15px;
     margin-top: 50px;
   }
 }
-.footer__socials {
+.footerblog__socials {
   display: flex;
   gap: 18px;
 }
-.footer__socials .footer__socialicon {
+.footerblog__socials .footerblog__socialicon {
   width: 22px;
   height: 22px;
   -o-object-fit: contain;
@@ -1791,21 +1826,21 @@ p {
   opacity: 0.8;
   transition: opacity 0.2s ease;
 }
-.footer__socials .footer__socialicon:hover {
+.footerblog__socials .footerblog__socialicon:hover {
   opacity: 1;
 }
-.footer__copyright {
+.footerblog__copyright {
   font-weight: 400;
   font-size: 15px;
   line-height: 20px;
   letter-spacing: 0%;
 }
 @media (max-width: 767px) {
-  .footer__copyright {
+  .footerblog__copyright {
     font-size: 12px;
   }
 }
-.footer__contactEmail {
+.footerblog__contactEmail {
   font-weight: 400;
   font-size: 15px;
   line-height: 20px;
@@ -1814,20 +1849,20 @@ p {
   opacity: 0.8;
 }
 @media (max-width: 767px) {
-  .footer__contactEmail {
+  .footerblog__contactEmail {
     font-size: 13px;
   }
 }
-.footer__contactEmail:hover {
+.footerblog__contactEmail:hover {
   text-decoration: underline;
 }
-.footer__bg {
+.footerblog__bg {
   position: absolute;
   bottom: 0;
   z-index: 0;
 }
 @media (max-width: 1023px) {
-  .footer__bg {
+  .footerblog__bg {
     -o-object-fit: cover;
        object-fit: cover;
     left: 0;

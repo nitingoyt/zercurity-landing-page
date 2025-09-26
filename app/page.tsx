@@ -1,44 +1,34 @@
 import UniversalPageRenderer from "../components/Home/UniversalPageRenderer";
 import LenisWrapper from "../components/LennisWrapper";
 import { sanityFetch } from "../sanity/lib/sanityFetch";
-
+import { sections, getQuerySelector } from "../sanity/query/query";
 
 export default async function Home() {
+  // fetch all sections dynamically
+  const results = await Promise.all(
+    sections.map((section) =>
+      sanityFetch({ query: getQuerySelector(section) })
+    )
+  );
 
-  const [
-    navbar,
-    hero,
-    services,
-    compliance,
-    faq,
-    techSection,
-    sponsers,
-    footer,   
-  ] = await Promise.all([
-    sanityFetch({ query: '*[_type == "navbar"][0]' }),
-    sanityFetch({ query: '*[_type == "hero"][0]' }),
-    sanityFetch({ query: '*[_type == "services"][0]' }),
-    sanityFetch({ query: '*[_type == "complianceSection"][0]' }),
-    sanityFetch({ query: '*[_type == "faqSection"][0]' }),
-    sanityFetch({ query: '*[_type == "techSection"][0]' }),
-    sanityFetch({ query: '*[_type == "sponsers"][0]' }),
-    sanityFetch({ query: '*[_type == "footer"][0]' }),
-    sanityFetch({ query: '*[_type == "headerBlog"][0]' }),
-    sanityFetch({ query: '*[_type == "footerBlog"][0]' }),
-  ]);
+
+  const data = sections.reduce<Record<string, any>>((acc, section, idx) => {
+    acc[section] = results[idx];
+    return acc;
+  }, {});
+
 
   const sectionsData = [
-    navbar,
-    hero,
-    services,
-    compliance,
-    faq,
-    techSection,
-    sponsers,
-    footer,
+    data.navbar,
+    data.hero,
+    data.services,
+    data.complianceSection,
+    data.faqSection,
+    data.techSection,
+    data.sponsers,
+    data.footer,
   ];
 
-  
   return (
     <LenisWrapper>
       <UniversalPageRenderer sections={sectionsData} />

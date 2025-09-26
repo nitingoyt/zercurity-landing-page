@@ -2,7 +2,7 @@
 @use "../../utils/breakpoints" as bp;
 @use "../../globals" as globals;
 
-.footer {
+.footerblog {
   @extend .container-fluid;
   position: relative;
   width: 100%;
@@ -133,6 +133,41 @@
     }
   }
 
+  &__btn {
+    margin-top: 35px;
+    max-width: 205px;
+    background: linear-gradient(180deg, #00b9e4 0%, #00e3ee 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 17px 61px;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 10%;
+    text-transform: uppercase;
+    font-weight: globals.$fw-regular;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #0092bb 0%, #00f3ff 100%);
+    }
+
+    @include bp.tablet {
+      max-width: 180px;
+      padding: 15px 40px;
+      font-size: 13px;
+    }
+
+    @include bp.mobile {
+      width: 100%;
+      max-width: none;
+      padding: 14px 0;
+      font-size: 16px; // slightly larger for mobile
+      text-align: center;
+    }
+  }
+
   /* -------------------- BOTTOM -------------------- */
   &__bottom {
     margin-top: 35px;
@@ -158,7 +193,7 @@
     display: flex;
     gap: 18px;
 
-    .footer__socialicon {
+    .footerblog__socialicon {
       width: 22px;
       height: 22px;
       object-fit: contain;

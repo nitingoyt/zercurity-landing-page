@@ -30,45 +30,47 @@ const FooterBlog: React.FC<FooterProps> = ({
 }) => {
   return (
     <footer className="footerblog bg-gradient-to-b from-[#000F6A] to-[#0056BA]">
-      <div className="footer__container">
+      <div className="footerblog__container">
         {/* ---------- TOP SECTION ---------- */}
-        <div className="footer__top">
+        <div className="footerblog__top">
           {icon && (
-            <div className="footer__top--iconwrapper">
+            <div className="footerblog__top--iconwrapper">
               <Image
                 width={30}
                 height={30}
                 src={icon}
                 alt="email-icon"
-                className="footer__top--icon"
+                className="footerblog__top--icon"
               />
             </div>
           )}
 
-          {title && <h2 className="footer__top--title">{title}</h2>}
+          {title && <h2 className="footerblog__top--title">{title}</h2>}
 
-          <div className="footer__inputwrapper">
+          <div className="footerblog__inputwrapper">
             {icon2 && (
               <Image
                 width={30}
                 height={30}
                 src={icon2}
                 alt="email-icon2"
-                className="footer__inputwrapper--icon"
+                className="footerblog__inputwrapper--icon"
               />
             )}
             <input
               type="email"
               placeholder={placeholder || "Enter your email"}
-              className="footer__input"
+              className="footerblog__input"
             />
           </div>
-          <button className="footer__btn">{buttonText || "Subscribe"}</button>
+          <button className="footerblog__btn">
+            {buttonText || "Subscribe"}
+          </button>
         </div>
 
         {/* ---------- BOTTOM SECTION ---------- */}
-        <div className="footer__bottom">
-          <div className="footer__socials">
+        <div className="footerblog__bottom">
+          <div className="footerblog__socials">
             {socialIcons?.map((item, idx) => (
               <a
                 key={idx}
@@ -81,18 +83,21 @@ const FooterBlog: React.FC<FooterProps> = ({
                   height={24}
                   src={item.src}
                   alt={item.alt || "social-icon"}
-                  className="footer__socialicon"
+                  className="footerblog__socialicon"
                 />
               </a>
             ))}
           </div>
 
           {copyright && (
-            <p className="footer__copyright">{copyright}</p>
+            <p className="footerblog__copyright">{copyright}</p>
           )}
 
           {contactEmail && (
-            <a href={`mailto:${contactEmail}`} className="footer__contactEmail">
+            <a
+              href={`mailto:${contactEmail}`}
+              className="footerblog__contactEmail"
+            >
               {contactEmail}
             </a>
           )}
