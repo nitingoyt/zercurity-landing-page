@@ -3,22 +3,14 @@
 @use "../../globals" as globals;
 
 .footerblog {
-  @extend .container-fluid;
+  // @extend .container-fluid;
   position: relative;
   width: 100%;
   color: #ffffff;
-  margin-top: 30px;
-
-  @include bp.tablet {
-    margin-top: 70px;
-  }
-  @include bp.mobile {
-    margin-top: 50px;
-  }
-
-  padding-bottom: 3rem;
+  padding-bottom: 1rem;
   z-index: 5;
   overflow: hidden;
+  margin-top: 40px;
 
   &__container {
     @extend .container;
@@ -28,8 +20,8 @@
     text-align: center;
     z-index: 5;
     margin-top: 40px;
-    padding-bottom: 40px;
-    padding-top: 40px;
+    margin-bottom: 35px;
+    
   }
 
   /* -------------------- TOP -------------------- */
@@ -44,7 +36,7 @@
       height: 60px;
       border-radius: 50%;
       background: linear-gradient(180deg, #ff5a00 0%, #ff9b00 100%);
-      margin-top: 15px;
+      // margin-top: 15px
       display: flex;
       align-items: center;
       justify-content: center;

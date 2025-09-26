@@ -19,7 +19,7 @@ html {
   margin: 0 auto;
 }
 
-.container-fluid, .footerblog, .footer, .sponsers, .tech, .faq, .compliance, .services, .hero {
+.container-fluid, .footer, .sponsers, .tech, .faq, .compliance, .services, .hero {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
@@ -1620,22 +1620,12 @@ p {
   position: relative;
   width: 100%;
   color: #ffffff;
-  margin-top: 30px;
-  padding-bottom: 3rem;
+  padding-bottom: 1rem;
   z-index: 5;
   overflow: hidden;
+  margin-top: 40px;
   /* -------------------- TOP -------------------- */
   /* -------------------- BOTTOM -------------------- */
-}
-@media (max-width: 1023px) {
-  .footerblog {
-    margin-top: 70px;
-  }
-}
-@media (max-width: 767px) {
-  .footerblog {
-    margin-top: 50px;
-  }
 }
 .footerblog__container {
   display: flex;
@@ -1644,8 +1634,7 @@ p {
   text-align: center;
   z-index: 5;
   margin-top: 40px;
-  padding-bottom: 40px;
-  padding-top: 40px;
+  margin-bottom: 35px;
 }
 .footerblog__top {
   display: flex;
@@ -1658,7 +1647,6 @@ p {
   height: 60px;
   border-radius: 50%;
   background: linear-gradient(180deg, #ff5a00 0%, #ff9b00 100%);
-  margin-top: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
