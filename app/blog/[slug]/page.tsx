@@ -115,7 +115,7 @@ export default async function BlogDetailPage({ params }: any) {
 
   const sectionsData = [
     headerBlog,
-    { _type: "blogDetailSection", ...blog },
+    { _type: "blogDetailSection", ...(blog as object) },
     footerBlog,
   ];
 
