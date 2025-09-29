@@ -10,6 +10,7 @@ interface Blog {
   excerpt: string;
   image?: string;
   category?: string;
+  publishedAt?: string;
 }
 
 interface BlogListSectionProps {

@@ -11,6 +11,7 @@ interface BlogDetailProps {
   image?: string;
   category?: string;
   content?: any;
+  publishedAt: string;
   relatedBlogs?: {
     slug: string;
     title: string;
@@ -26,6 +27,7 @@ export default function BlogDetailSection({
   category,
   content,
   relatedBlogs = [],
+  publishedAt,
 }: BlogDetailProps) {
   return (
     <article className="max-w-4xl mx-auto py-12 px-6 container relative pt-[80px]">
@@ -53,14 +55,21 @@ export default function BlogDetailSection({
 
       <div className="blog-content mb-12">
         {content && <PortableText value={content} components={components} />}
-        {/* <p className="text-gray-500 flex justify-end self-end">
-          Published Date: {new Date(publishedAt).toLocaleDateString()}
-        </p> */}
+        <p className="text-gray-500 flex justify-end self-end">
+          Posted on:{" "}
+          {new Date(publishedAt).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          })}
+        </p>
       </div>
 
       {relatedBlogs.length > 0 && (
         <section className="related-blogs mb-12">
-          <h2 className="text-2xl font-bold mb-6">Related Blogs</h2>
+          <h2 className="text-2xl font-bold mb-6">
+            Blogs on {category.charAt(0).toUpperCase() + category.slice(1)}
+          </h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {relatedBlogs.map((blog) => (
               <BlogCard key={blog.slug} {...blog} />
