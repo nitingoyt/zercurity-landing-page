@@ -65,8 +65,14 @@ export default function BlogDetailSection({
         </p>
       </div>
 
+      <div className="mt-12 mb-12 pt-6 border-t text-center">
+        <p className="text-sm text-gray-500">
+          Thanks for reading 💡 — Share this article if you found it useful!
+        </p>
+      </div>
+
       {relatedBlogs.length > 0 && (
-        <section className="related-blogs mb-12">
+        <section className="related-blogs">
           <h2 className="text-2xl font-bold mb-6">
             Blogs on {category.charAt(0).toUpperCase() + category.slice(1)}
           </h2>
@@ -77,12 +83,6 @@ export default function BlogDetailSection({
           </div>
         </section>
       )}
-
-      <div className="mt-12 pt-6 border-t text-center">
-        <p className="text-sm text-gray-500">
-          Thanks for reading 💡 — Share this article if you found it useful!
-        </p>
-      </div>
     </article>
   );
 }

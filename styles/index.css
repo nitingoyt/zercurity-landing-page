@@ -203,7 +203,10 @@ p {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.95);
+  background: rgb(113, 103, 103);
+  background: rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(13px);
+          backdrop-filter: blur(13px);
   color: white;
   z-index: 999;
   flex-direction: column;
@@ -211,6 +214,9 @@ p {
   align-items: center;
   gap: 2rem;
   padding: 3rem 2rem;
+}
+.header__overlay body.menu-open {
+  overflow: hidden; /* prevent background scroll */
 }
 .header__overlay.active {
   display: flex;
@@ -223,14 +229,42 @@ p {
   font-size: 20px;
   text-align: center;
 }
+.header__overlay .header__menu-link {
+  font-size: 80px;
+}
 .header__overlay .header__auth {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  justify-content: center;
+  align-self: center;
+  gap: 5rem;
+  width: 100%;
+  height: auto;
+  padding: 2rem 1rem 2rem 1rem;
+  overflow: hidden;
 }
 .header__overlay .header__auth--btn {
-  width: 200px;
+  font-size: 60px;
+  align-self: center;
+  width: 100%;
   text-align: center;
+}
+.header__overlay .header__auth--btn:last-child {
+  width: 70%;
+  height: auto;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #004ca0;
+  transition: all 0.2s ease;
+  line-height: 4rem;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .header__overlay .header__auth--btn:last-child {
+    width: 300px;
+    font-size: auto;
+    letter-spacing: -4px;
+  }
 }
 .header__close {
   position: absolute;
