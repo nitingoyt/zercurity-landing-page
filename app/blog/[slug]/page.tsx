@@ -85,37 +85,48 @@
 //     </article>
 //   );
 // }
-
 import { sanityFetch } from "../../../sanity/lib/sanityFetch";
 import UniversalBlogRenderer from "../../../components/Blog/UniversalBlogRenderer";
 
 export default async function BlogDetailPage({ params }: any) {
-  const { slug } = await params as { slug: string };
+  const { slug } = params as { slug: string };
 
-  const [headerBlog, blog, footerBlog] = await Promise.all([
-    sanityFetch({ query: '*[_type == "headerBlog"][0]' }),
-
-    sanityFetch({
-      query: `*[_type == "blog" && slug.current == $slug][0]{
-        title,
-        excerpt,
-        "image": image.asset->url,
-        category,
-        content
-      }`,
-      params: { slug },
-    }),
-
-    sanityFetch({ query: '*[_type == "footerBlog"][0]' }),
-  ]);
+  // First, fetch the main blog to get its category
+  const blog = await sanityFetch({
+    query: `*[_type == "blog" && slug.current == $slug][0]{
+      title,
+      excerpt,
+      "image": image.asset->url,
+      category,
+      content,
+      publishedAt,
+    }`,
+    params: { slug },
+  });
 
   if (!blog) {
     return <p className="p-10 text-center">Blog not found.</p>;
   }
 
+  // Fetch header, footer, and related blogs in parallel
+  const [headerBlog, footerBlog, relatedBlogs] = await Promise.all([
+    sanityFetch({ query: '*[_type == "headerBlog"][0]' }),
+    sanityFetch({ query: '*[_type == "footerBlog"][0]' }),
+    sanityFetch({
+      query: `*[_type == "blog" && slug.current != $slug && category == $category] | order(publishedAt desc)[0...3]{
+        title,
+        "slug": slug.current,
+        excerpt,
+        "image": image.asset->url,
+        publishedAt,
+      }`,
+      params: { slug, category: blog.category },
+    }),
+  ]);
+
   const sectionsData = [
     headerBlog,
-    { _type: "blogDetailSection", ...(blog as object) },
+    { _type: "blogDetailSection", ...(blog as object), relatedBlogs },
     footerBlog,
   ];
 

@@ -102,8 +102,7 @@ const Footer: React.FC<FooterProps> = ({
       </div>
 
       <Image
-        width={1300}
-        height={590}
+        fill
         src={bg}
         alt="footer-bg"
         className="footer__bg"

@@ -29,12 +29,12 @@ export default defineType({
           {
             name: "link",
             type: "object",
-            title: "URL",
+            title: "Link",
             fields: [
               {
                 name: "href",
                 type: "url",
-                title: "Link",
+                // title: "Link",
               },
             ],
           },

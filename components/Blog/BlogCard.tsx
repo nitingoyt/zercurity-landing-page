@@ -7,12 +7,13 @@ interface BlogCardProps {
   title: string;
   excerpt: string;
   image?: string;
+  publishedAt:string;
 }
 
-const BlogCard: React.FC<BlogCardProps> = ({ slug, title, excerpt, image }) => {
+const BlogCard: React.FC<BlogCardProps> = ({ slug, title, excerpt, image, publishedAt }) => {
   return (
-    <div className="blog__card rounded-xl overflow-hidden shadow-md hover:shadow-md hover:scale-105 transition container cursor-pointer flex flex-col">
-      <Link href={`/blog/${slug}`}>
+    <div className="blog__card rounded-xl overflow-hidden shadow-md hover:shadow-lg hover:scale-105 transition cursor-pointer flex flex-col h-full">
+      <Link href={`/blog/${slug}`} className="flex flex-col h-full">
         {/* Image */}
         {image && (
           <div className="blog__card--image">
@@ -38,10 +39,13 @@ const BlogCard: React.FC<BlogCardProps> = ({ slug, title, excerpt, image }) => {
             </p>
           )}
 
-          <div className="mt-auto">
-            <button className="relative text-sm text-blue-600 font-medium hover:underline cursor-pointer">
+          <div className="mt-auto flex justify-between">
+            <span className="text-[15px] text-blue-600 font-medium hover:underline cursor-pointer">
               Read More
-            </button>
+            </span>
+            <p className="text-gray-600 text-sm ">
+             {new Date(publishedAt).toLocaleDateString()}
+            </p>
           </div>
         </div>
       </Link>

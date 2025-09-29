@@ -12,10 +12,11 @@ export default async function BlogPage() {
         "slug": slug.current,
         excerpt,
         "image": image.asset->url,
-        category
+        category,
+        publishedAt,
       }`,
     }),
-
+    
     sanityFetch({ query: '*[_type == "footerBlog"][0]' }),
   ]);
 

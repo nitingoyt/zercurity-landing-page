@@ -32,7 +32,10 @@ export default {
       options: {
         list: [
           { title: "Blockchain", value: "blockchain" },
-          { title: "Technology", value: "technology" },
+          { title: "Cryptography", value: "cryptography" },
+          { title: "Consensus", value: "consensus" },
+          { title: "Decentralization", value: "decentralization" },
+          { title: "Web3", value: "web3" },
         ],
       },
     },

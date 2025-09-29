@@ -3,6 +3,7 @@
 import { PortableText } from "next-sanity";
 import Image from "next/image";
 import components from "./Components";
+import BlogCard from "./BlogCard";
 
 interface BlogDetailProps {
   title: string;
@@ -10,6 +11,13 @@ interface BlogDetailProps {
   image?: string;
   category?: string;
   content?: any;
+  publishedAt: string;
+  relatedBlogs?: {
+    slug: string;
+    title: string;
+    excerpt: string;
+    image?: string;
+  }[];
 }
 
 export default function BlogDetailSection({
@@ -18,6 +26,8 @@ export default function BlogDetailSection({
   image,
   category,
   content,
+  publishedAt,
+  relatedBlogs = [],
 }: BlogDetailProps) {
   return (
     <article className="max-w-4xl mx-auto py-12 px-6 container relative pt-[80px]">
@@ -43,11 +53,23 @@ export default function BlogDetailSection({
         <p className="text-gray-500">{excerpt}</p>
       </div>
 
-      <div className="prose prose-lg prose-blue mx-auto mt-10 leading-relaxed">
-        {content && (
-          <PortableText value={content} components={components} />
-        )}
+      <div className="blog-content mb-12">
+        {content && <PortableText value={content} components={components} />}
+        <p className="text-gray-500 flex justify-end self-end">
+          Published Date: {new Date(publishedAt).toLocaleDateString()}
+        </p>
       </div>
+
+      {relatedBlogs.length > 0 && (
+        <section className="related-blogs mb-12">
+          <h2 className="text-2xl font-bold mb-6">Related Blogs</h2>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedBlogs.map((blog) => (
+              <BlogCard key={blog.slug} {...blog} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="mt-12 pt-6 border-t text-center">
         <p className="text-sm text-gray-500">
