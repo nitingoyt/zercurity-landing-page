@@ -11,7 +11,6 @@ interface BlogDetailProps {
   image?: string;
   category?: string;
   content?: any;
-  publishedAt: string;
   relatedBlogs?: {
     slug: string;
     title: string;
@@ -26,7 +25,6 @@ export default function BlogDetailSection({
   image,
   category,
   content,
-  publishedAt,
   relatedBlogs = [],
 }: BlogDetailProps) {
   return (
@@ -55,9 +53,9 @@ export default function BlogDetailSection({
 
       <div className="blog-content mb-12">
         {content && <PortableText value={content} components={components} />}
-        <p className="text-gray-500 flex justify-end self-end">
+        {/* <p className="text-gray-500 flex justify-end self-end">
           Published Date: {new Date(publishedAt).toLocaleDateString()}
-        </p>
+        </p> */}
       </div>
 
       {relatedBlogs.length > 0 && (

@@ -88,18 +88,26 @@
 import { sanityFetch } from "../../../sanity/lib/sanityFetch";
 import UniversalBlogRenderer from "../../../components/Blog/UniversalBlogRenderer";
 
+interface Blog {
+  title: string;
+  slug: string;
+  excerpt: string;
+  image?: string;
+  category: string;
+  content?: any;
+}
+
 export default async function BlogDetailPage({ params }: any) {
   const { slug } = params as { slug: string };
 
-  // First, fetch the main blog to get its category
-  const blog = await sanityFetch({
+  // Fetch the main blog with proper type
+  const blog = await sanityFetch<Blog>({
     query: `*[_type == "blog" && slug.current == $slug][0]{
       title,
       excerpt,
       "image": image.asset->url,
       category,
-      content,
-      publishedAt,
+      content
     }`,
     params: { slug },
   });
@@ -112,13 +120,13 @@ export default async function BlogDetailPage({ params }: any) {
   const [headerBlog, footerBlog, relatedBlogs] = await Promise.all([
     sanityFetch({ query: '*[_type == "headerBlog"][0]' }),
     sanityFetch({ query: '*[_type == "footerBlog"][0]' }),
-    sanityFetch({
+    sanityFetch<Blog[]>({
       query: `*[_type == "blog" && slug.current != $slug && category == $category] | order(publishedAt desc)[0...3]{
         title,
         "slug": slug.current,
         excerpt,
         "image": image.asset->url,
-        publishedAt,
+        category
       }`,
       params: { slug, category: blog.category },
     }),
