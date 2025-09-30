@@ -156,10 +156,6 @@
     background: rgb(113, 103, 103);
     background: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(13px);
-    body.menu-open {
-      overflow: hidden; /* prevent background scroll */
-    }
-
     color: white;
     z-index: 999;
     flex-direction: column;
@@ -182,7 +178,7 @@
       }
 
       &-link {
-        font-size: 80px;
+        font-size: 50px;
       }
     }
 
@@ -191,21 +187,21 @@
       flex-direction: column;
       justify-content: center;
       align-self: center;
-      gap: 5rem;
+      gap: 3rem;
       width: 100%;
       height: auto;
-      padding: 2rem 1rem 2rem 1rem;
+      padding: 2rem 0.5rem 2rem 0.5rem;
 
       overflow: hidden;
 
       &--btn {
-        font-size: 60px;
+        font-size: 45px;
         align-self: center;
         width: 100%;
         text-align: center;
 
         &:last-child {
-          width: 70%;
+          width: 80%;
           height: auto;
           border-radius: 5px;
           background-color: #ffffff;
@@ -215,9 +211,9 @@
           margin: 0;
 
           @include bp.mobile {
-            width: 300px;
+            width: 250px;
             font-size: auto;
-            letter-spacing: -4px;
+            letter-spacing: -1px;
           }
         }
       }
