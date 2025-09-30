@@ -1,5 +1,4 @@
 import UniversalPageRenderer from "../components/Home/UniversalPageRenderer";
-import LenisWrapper from "../components/LennisWrapper";
 import { sanityFetch } from "../sanity/lib/sanityFetch";
 import { sections, getQuerySelector } from "../sanity/query/query";
 
@@ -9,8 +8,6 @@ export default async function Home() {
   );
 
   return (
-    <LenisWrapper>
       <UniversalPageRenderer sections={sectionsData} />
-    </LenisWrapper>
   );
 }

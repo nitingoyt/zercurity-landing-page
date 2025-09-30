@@ -19,5 +19,7 @@ export default async function BlogPage() {
     footerBlog,
   ];
 
-  return <UniversalBlogRenderer sections={sectionsData} />;
+  return (
+      <UniversalBlogRenderer sections={sectionsData} />
+  );
 }
